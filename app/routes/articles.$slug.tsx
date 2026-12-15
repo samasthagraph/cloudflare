@@ -454,10 +454,26 @@ export default function ArticlePage() {
             <div className="mt-14 p-6 sm:p-8 bg-gray-50 rounded-xl border border-gray-200/80 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-6 no-print">
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-50 border-2 border-[#15664a]/20 overflow-hidden flex-shrink-0 flex items-center justify-center">
                 {authorDetails.avatar ? (
-                  <img src={authorDetails.avatar} alt={authorDetails.name} className="w-full h-full object-cover" />
-                ) : (
-                  <span className="text-2xl font-bold text-[#15664a]">{authorDetails.name.charAt(0)}</span>
-                )}
+                  <img
+                    src={authorDetails.avatar}
+                    alt={authorDetails.name}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      img.style.display = 'none';
+                      const fallback = img.nextElementSibling as HTMLElement | null;
+                      if (fallback) fallback.style.display = 'flex';
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                ) : null}
+                <span
+                  style={{ display: authorDetails.avatar ? 'none' : 'flex' }}
+                  className="w-full h-full items-center justify-center text-2xl font-bold text-[#15664a]"
+                >
+                  {authorDetails.name.charAt(0)}
+                </span>
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-1">
