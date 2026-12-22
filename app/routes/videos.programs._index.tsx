@@ -9,9 +9,9 @@ import { syncLatestMediaIfNeeded } from "~/utils/sync.server";
 export const meta: MetaFunction = () => [
   { title: "Programs & Series • Samastha Graph" },
   { name: "description", content: "Browse all video programs and series on Samastha Graph — an editorial video platform for Islamic knowledge." },
-  { tagName: "link", rel: "canonical", href: "https://samasthagraph.pages.dev/videos/programs" },
-  { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.pages.dev/videos/programs" },
-  { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.pages.dev/en/videos/programs" },
+  { tagName: "link", rel: "canonical", href: "https://samasthagraph.com/videos/programs" },
+  { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.com/videos/programs" },
+  { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.com/en/videos/programs" },
 ];
 
 export const loader = async ({ context }: LoaderFunctionArgs) => {

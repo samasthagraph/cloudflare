@@ -47,8 +47,8 @@ export const meta: MetaFunction<typeof loader> = ({ data }: any) => {
     { name: "twitter:image", content: ogImage },
     { tagName: "link", rel: "canonical", href: data.url },
     ...(data.counterpartSlug ? [
-      { tagName: "link", rel: "alternate", hreflang: "ml", href: `https://samasthagraph.pages.dev/podcasts/${new URL(data.url).pathname.startsWith('/en') ? data.counterpartSlug : podcast.slug}` },
-      { tagName: "link", rel: "alternate", hreflang: "en", href: `https://samasthagraph.pages.dev/en/podcasts/${new URL(data.url).pathname.startsWith('/en') ? podcast.slug : data.counterpartSlug}` }
+      { tagName: "link", rel: "alternate", hreflang: "ml", href: `https://samasthagraph.com/podcasts/${new URL(data.url).pathname.startsWith('/en') ? data.counterpartSlug : podcast.slug}` },
+      { tagName: "link", rel: "alternate", hreflang: "en", href: `https://samasthagraph.com/en/podcasts/${new URL(data.url).pathname.startsWith('/en') ? podcast.slug : data.counterpartSlug}` }
     ] : [])
   ] as any;
 };

@@ -25,6 +25,12 @@ export default async function handleRequest(
     await body.allReady;
   }
 
+  const url = new URL(request.url);
+  const hostname = url.hostname.toLowerCase();
+  if (hostname.endsWith(".pages.dev") || hostname.endsWith(".workers.dev")) {
+    responseHeaders.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   responseHeaders.set("Content-Type", "text/html");
   return new Response(body, {
     headers: responseHeaders,

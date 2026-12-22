@@ -40,15 +40,15 @@ export const action = async ({ request }: any) => {
 };
 
 export const meta: MetaFunction = ({ location }) => {
-  const url = `https://samasthagraph.pages.dev${location.pathname}`;
+  const url = `https://samasthagraph.com${location.pathname}`;
   return [
     { title: "Contact Us • Samastha Graph" },
     { name: "description", content: "Get in touch with Samastha Graph" },
     { property: "og:title", content: "Contact Us • Samastha Graph" },
     { property: "og:url", content: url },
     { tagName: "link", rel: "canonical", href: url },
-    { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.pages.dev/contact" },
-    { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.pages.dev/en/contact" }
+    { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.com/contact" },
+    { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.com/en/contact" }
   ];
 };
 

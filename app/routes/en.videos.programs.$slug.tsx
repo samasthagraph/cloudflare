@@ -10,7 +10,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }: any) => {
     return [{ title: "Program Not Found • Samastha Graph" }];
   }
   const { program, mlCounterpartSlug } = data;
-  const canonical = `https://samasthagraph.pages.dev/en/videos/programs/${program.slug}`;
+  const canonical = `https://samasthagraph.com/en/videos/programs/${program.slug}`;
   return [
     { title: `${program.title} • Samastha Graph` },
     { name: "description", content: program.description?.substring(0, 160) || `Watch the ${program.title} series on Samastha Graph.` },
@@ -18,7 +18,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }: any) => {
     { tagName: "link", rel: "alternate", hreflang: "en", href: canonical },
     { tagName: "link", rel: "alternate", hreflang: "x-default", href: canonical },
     ...(mlCounterpartSlug ? [
-      { tagName: "link", rel: "alternate", hreflang: "ml", href: `https://samasthagraph.pages.dev/videos/programs/${mlCounterpartSlug}` }
+      { tagName: "link", rel: "alternate", hreflang: "ml", href: `https://samasthagraph.com/videos/programs/${mlCounterpartSlug}` }
     ] : []),
   ] as any;
 };

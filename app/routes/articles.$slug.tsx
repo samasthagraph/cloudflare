@@ -96,13 +96,13 @@ export const meta: MetaFunction<typeof loader> = ({ data, location }) => {
     return [{ title: "Article Not Found • Samastha Graph" }];
   }
   const article = data.article;
-  const url = `https://samasthagraph.pages.dev${location.pathname}`;
+  const url = `https://samasthagraph.com${location.pathname}`;
   
   const absoluteImageUrl = article.coverImage
     ? (article.coverImage.startsWith('http') 
         ? article.coverImage 
-        : `https://samasthagraph.pages.dev${article.coverImage}`)
-    : 'https://samasthagraph.pages.dev/Logo.png';
+        : `https://samasthagraph.com${article.coverImage}`)
+    : 'https://samasthagraph.com/Logo.png';
 
   return [
     { title: `${article.seoTitle || article.title} • Samastha Graph` },
@@ -118,8 +118,8 @@ export const meta: MetaFunction<typeof loader> = ({ data, location }) => {
     { name: "twitter:image", content: absoluteImageUrl },
     { tagName: "link", rel: "canonical", href: url },
     ...(data.counterpartSlug ? [
-      { tagName: "link", rel: "alternate", hreflang: "ml", href: `https://samasthagraph.pages.dev/articles/${location.pathname.startsWith('/en') ? data.counterpartSlug : article.slug}` },
-      { tagName: "link", rel: "alternate", hreflang: "en", href: `https://samasthagraph.pages.dev/en/articles/${location.pathname.startsWith('/en') ? article.slug : data.counterpartSlug}` }
+      { tagName: "link", rel: "alternate", hreflang: "ml", href: `https://samasthagraph.com/articles/${location.pathname.startsWith('/en') ? data.counterpartSlug : article.slug}` },
+      { tagName: "link", rel: "alternate", hreflang: "en", href: `https://samasthagraph.com/en/articles/${location.pathname.startsWith('/en') ? article.slug : data.counterpartSlug}` }
     ] : [])
   ] as any;
 };
@@ -132,7 +132,7 @@ export default function ArticlePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [copied, setCopied] = useState(false);
   const location = useLocation();
-  const fullUrl = `https://samasthagraph.pages.dev${location.pathname}`;
+  const fullUrl = `https://samasthagraph.com${location.pathname}`;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -212,14 +212,14 @@ export default function ArticlePage() {
     "author": [{
       "@type": "Organization",
       "name": "Samastha Graph",
-      "url": "https://samasthagraph.pages.dev"
+      "url": "https://samasthagraph.com"
     }],
     "publisher": {
       "@type": "Organization",
       "name": "Samastha Graph",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://samasthagraph.pages.dev/Logo.png"
+        "url": "https://samasthagraph.com/Logo.png"
       }
     },
     "description": article.excerpt

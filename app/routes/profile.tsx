@@ -12,7 +12,7 @@ export const meta: MetaFunction = ({ data, location }) => {
   const brandName = typedData?.profile?.identity?.name || 'Samastha Graph';
   const title = `Profile Hub • ${brandName}`;
   const description = typedData?.profile?.identity?.biography || "Explore the universe of knowledge.";
-  const url = `https://samasthagraph.pages.dev${location.pathname}`;
+  const url = `https://samasthagraph.com${location.pathname}`;
   return [
     { title },
     { name: "description", content: description },
@@ -21,8 +21,8 @@ export const meta: MetaFunction = ({ data, location }) => {
     { name: "theme-color", content: "#faf9f6" },
     { property: "og:url", content: url },
     { tagName: "link", rel: "canonical", href: url },
-    { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.pages.dev/profile" },
-    { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.pages.dev/en/profile" }
+    { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.com/profile" },
+    { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.com/en/profile" }
   ];
 };
 
