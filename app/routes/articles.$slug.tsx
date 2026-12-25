@@ -372,15 +372,18 @@ export default function ArticlePage() {
                 <i className="fa-brands fa-facebook-f text-xs sm:text-sm"></i>
               </a>
 
-              {/* Twitter / X */}
+              {/* X (formerly Twitter) */}
               <a
                 href={shareLinks.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Share on X (Twitter)"
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-[4px] bg-[#1DA1F2] hover:bg-[#0c85d0] text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-sm"
+                title="Share on X"
+                aria-label="Share on X"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-[4px] bg-[#111827] hover:bg-black text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#15664a]"
               >
-                <i className="fa-brands fa-x-twitter text-xs sm:text-sm"></i>
+                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
               </a>
 
               {/* Email */}
@@ -449,7 +452,7 @@ export default function ArticlePage() {
 
           {/* 6. Main Article Body */}
           <article 
-            className="article-body font-anek-malayalam text-[#1f2937] text-[17px] sm:text-[18px] md:text-[19px] leading-[1.75] tracking-normal mt-8 prose prose-lg max-w-none text-left [&_*]:text-left [&_p]:text-left [&_p]:mb-6 [&_p]:text-[#1f2937] [&_h1]:text-left [&_h1]:text-gray-900 [&_h2]:text-left [&_h2]:text-gray-900 [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:text-left [&_h3]:text-gray-900 [&_h3]:font-bold [&_h3]:text-xl [&_h3]:sm:text-2xl [&_h3]:mt-8 [&_h3]:mb-3 [&_strong]:text-gray-900 [&_strong]:font-bold [&_a]:text-[#15664a] [&_a]:underline [&_blockquote]:text-left [&_blockquote]:border-l-4 [&_blockquote]:border-[#c22849] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_blockquote]:my-6 [&_ul]:text-left [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-left [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2"
+            className="article-body font-anek-malayalam text-[#1f2937] text-[17px] sm:text-[18px] md:text-[19px] leading-[1.75] tracking-normal mt-8 prose prose-lg max-w-none text-left [&_*]:text-left [&_p]:text-left [&_p]:mb-6 [&_p]:text-[#1f2937] [&_h1]:text-left [&_h1]:text-gray-900 [&_h2]:text-left [&_h2]:text-gray-900 [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:text-left [&_h3]:text-gray-900 [&_h3]:font-bold [&_h3]:text-xl [&_h3]:sm:text-2xl [&_h3]:mt-8 [&_h3]:mb-3 [&_strong]:text-gray-900 [&_strong]:font-bold [&_a]:text-[#15664a] [&_a]:underline [&_blockquote]:text-left [&_blockquote]:border-l-4 [&_blockquote]:border-[#15664a] [&_blockquote]:bg-[#eef3f1]/60 [&_blockquote]:pl-4 [&_blockquote]:pr-4 [&_blockquote]:py-2 [&_blockquote]:rounded-r [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_blockquote]:my-6 [&_ul]:text-left [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-left [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2"
             dangerouslySetInnerHTML={{ __html: article.htmlBody }}
           />
 

@@ -406,6 +406,15 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
         .tiptap {
           line-height: 1.75;
         }
+        .tiptap blockquote {
+          border-left: 4px solid #15664a;
+          background-color: rgba(238, 243, 241, 0.6);
+          padding: 0.5rem 1rem;
+          border-radius: 0 0.25rem 0.25rem 0;
+          font-style: italic;
+          color: #374151;
+          margin: 1rem 0;
+        }
         
         /* Table overrides for mobile responsiveness */
         .tiptap table {
