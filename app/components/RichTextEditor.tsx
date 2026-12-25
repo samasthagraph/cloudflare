@@ -415,6 +415,9 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
           color: #374151;
           margin: 1rem 0;
         }
+        .tiptap blockquote p:last-child {
+          margin-bottom: 0;
+        }
         
         /* Table overrides for mobile responsiveness */
         .tiptap table {

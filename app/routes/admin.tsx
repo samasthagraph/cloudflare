@@ -1777,12 +1777,14 @@ ${item.body}`;
   return (
     <div className="min-h-screen bg-[#F8F9FA] font-inter flex flex-col md:flex-row">
       {/* Dark Wine/Burgundy Sidebar */}
-      <aside className="hidden md:flex w-64 bg-[#15664a] text-white flex-col flex-shrink-0 min-h-screen border-r border-[#1d7a59] shadow-xl z-20">
+      <aside className="hidden md:flex w-64 bg-[#15664a] text-white flex-col flex-shrink-0 md:sticky md:top-0 md:h-screen md:overflow-y-auto border-r border-[#1d7a59] shadow-xl z-20">
         {/* Brand Header */}
         <div className="px-5 py-6 border-b border-[#1d7a59]/70 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#c8a136] text-[#15664a] font-extrabold flex items-center justify-center text-lg shadow-md">
-            S
-          </div>
+          <img
+            src="/Favicon.png"
+            alt="Samastha Graph"
+            className="w-10 h-10 rounded-full object-contain bg-white/95 p-1 shadow-md flex-shrink-0"
+          />
           <div>
             <h1 className="text-base font-bold tracking-tight text-white leading-tight font-heading">
               Samastha CMS
