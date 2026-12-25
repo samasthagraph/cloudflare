@@ -6,6 +6,7 @@ export const meta: MetaFunction = () => {
   return [
     { title: "Search • Samastha Graph" },
     { name: "description", content: "Search for articles, videos, podcasts, and programs across Samastha Graph." },
+    { name: "robots", content: "noindex, nofollow" },
   ];
 };
 import fm from "front-matter";

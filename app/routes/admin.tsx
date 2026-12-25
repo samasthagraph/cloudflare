@@ -4,6 +4,7 @@ import { json, redirect, type MetaFunction } from "@remix-run/cloudflare";
 export const meta: MetaFunction = () => {
   return [
     { title: "Admin Dashboard • Samastha Graph" },
+    { name: "robots", content: "noindex, nofollow" },
   ];
 };
 
@@ -19,6 +20,7 @@ import { AuthorsAdmin } from "../components/AuthorsAdmin";
 import { useActionData, Form, useNavigation, useLoaderData, useSubmit, Link, useSearchParams } from "@remix-run/react";
 import fm from "front-matter";
 import RichTextEditor from '../components/RichTextEditor';
+import { AuthorCombobox } from '../components/AuthorCombobox';
 
 import {
   Menu, X, Edit, Trash2, Eye, Plus, Send, Bold, Italic, List, ListOrdered,
@@ -3357,26 +3359,12 @@ ${item.body}`;
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">Author</label>
-                    <input
-                      type="text"
-                      name="author"
-                      list="authors-options-list"
+                    <AuthorCombobox
+                      authors={authorsSettings?.authors || []}
                       defaultValue={editingItem?.author || "Samastha Graph Editorial"}
-                      placeholder="Type or select author..."
-                      className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-[#15664a] outline-none bg-white font-malayalam text-sm"
                     />
-                    <datalist id="authors-options-list">
-                      {(authorsSettings?.authors || []).map((a: any) => (
-                        <option key={a.id} value={a.nameMl || a.name}>
-                          {a.name} {a.role ? `(${a.role})` : ''}
-                        </option>
-                      ))}
-                      <option value="Samastha Graph Editorial">Samastha Graph Editorial</option>
-                      <option value="Admin">Admin</option>
-                      <option value="Guest Writer">Guest Writer</option>
-                    </datalist>
                     <div className="flex justify-between items-center mt-1">
-                      <span className="text-[11px] text-gray-400">Select or type custom name</span>
+                      <span className="text-[11px] text-gray-400">Click to select or type to search</span>
                       <button type="button" onClick={() => setView("authors")} className="text-[11px] text-[#15664a] font-semibold hover:underline">
                         + Manage Authors
                       </button>
@@ -3509,14 +3497,55 @@ ${item.body}`;
                 )}
 
                 {view.includes("Article") && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">SEO Title (Optional)</label>
-                      <input type="text" name="seoTitle" defaultValue={editingItem?.seoTitle} className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-[#15664a] outline-none" />
+                  <div className="space-y-4 p-4 bg-gray-50/80 border border-gray-200 rounded-md">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-gray-800">SEO Metadata &amp; Search Preview</h4>
+                        <p className="text-[11px] text-gray-500">Recommended: Title 50–60 chars, Description 140–160 chars.</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const titleEl = document.querySelector<HTMLInputElement>('input[name="title"]');
+                          const seoTitleEl = document.querySelector<HTMLInputElement>('input[name="seoTitle"]');
+                          const seoDescEl = document.querySelector<HTMLInputElement>('input[name="seoDescription"]');
+                          const excerptEl = document.querySelector<HTMLTextAreaElement>('textarea[name="excerpt"]');
+                          const rawTitle = (titleEl?.value || "").trim();
+                          const plainBody = (editorContent || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+                          const suggestedTitle = rawTitle.length > 60 ? rawTitle.slice(0, 57).trimEnd() + "..." : rawTitle;
+                          const suggestedDesc = plainBody.length > 155 ? plainBody.slice(0, 152).trimEnd() + "..." : plainBody;
+                          if (seoTitleEl && !seoTitleEl.value.trim() && suggestedTitle) seoTitleEl.value = suggestedTitle;
+                          if (seoDescEl && !seoDescEl.value.trim() && suggestedDesc) seoDescEl.value = suggestedDesc;
+                          if (excerptEl && !excerptEl.value.trim() && suggestedDesc) excerptEl.value = suggestedDesc;
+                        }}
+                        className="text-xs font-semibold px-3 py-1.5 rounded bg-[#15664a] text-white hover:bg-[#11523b] transition-colors"
+                      >
+                        Suggest Empty Fields from Content
+                      </button>
                     </div>
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">SEO Description (Optional)</label>
-                      <input type="text" name="seoDescription" defaultValue={editingItem?.seoDescription} className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-[#15664a] outline-none" />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-1">SEO Title (Optional)</label>
+                        <input type="text" name="seoTitle" maxLength={70} defaultValue={editingItem?.seoTitle} className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-[#15664a] outline-none bg-white" />
+                        <span className="text-[11px] text-gray-400 mt-1 block">Optimal: 50–60 characters</span>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-1">SEO Description (Optional)</label>
+                        <input type="text" name="seoDescription" maxLength={170} defaultValue={editingItem?.seoDescription} className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-[#15664a] outline-none bg-white" />
+                        <span className="text-[11px] text-gray-400 mt-1 block">Optimal: 140–160 characters</span>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-white border border-gray-200 rounded-sm">
+                      <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Google Search Preview</div>
+                      <div className="text-xs text-[#006621] truncate">
+                        https://samasthagraph.com/articles/{editingItem?.slug || "article-slug"}
+                      </div>
+                      <div className="text-base text-[#1a0dab] font-medium truncate">
+                        {editingItem?.seoTitle || editingItem?.title || "Article Title • Samastha Graph"}
+                      </div>
+                      <div className="text-xs text-[#545454] line-clamp-2 mt-0.5">
+                        {editingItem?.seoDescription || editingItem?.excerpt || "Article summary will appear here in search results."}
+                      </div>
                     </div>
                   </div>
                 )}

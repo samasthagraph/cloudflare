@@ -22,7 +22,10 @@ export const onRequest = async (context: any) => {
   const build = await import("../build/server");
   const handler = createPagesFunctionHandler({
     build: build as any,
-    getLoadContext: (ctx) => ({ env: ctx.env }),
+    getLoadContext: (ctx) => ({
+      env: ctx.env,
+      waitUntil: typeof ctx.waitUntil === "function" ? ctx.waitUntil.bind(ctx) : undefined,
+    }),
   });
 
   const response = await handler(context);

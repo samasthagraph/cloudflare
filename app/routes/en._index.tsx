@@ -7,11 +7,20 @@ import { fetchLiveYouTubeVideos } from "~/utils/youtube";
 import { getDbArticles, getDbVideos, getDbPodcasts, getDbPrograms, getDbSetting } from "~/utils/db.server";
 import { syncLatestMediaIfNeeded } from "~/utils/sync.server";
 
+export const meta = () => [
+  { title: "Samastha Graph • English" },
+  { name: "description", content: "Samastha Graph — Visual Universe of Knowledge featuring videos, podcasts, and articles in English." },
+  { tagName: "link", rel: "canonical", href: "https://samasthagraph.com/en" },
+  { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.com" },
+  { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.com/en" },
+  { tagName: "link", rel: "alternate", hreflang: "x-default", href: "https://samasthagraph.com" },
+];
+
 export const loader = async ({ context }: LoaderFunctionArgs) => {
   const env = (context as any)?.cloudflare?.env || (context as any)?.env || (typeof process !== 'undefined' ? process.env : {});
 
   if (env?.DB) {
-    await syncLatestMediaIfNeeded(env.DB);
+    await syncLatestMediaIfNeeded(env.DB, (context as any)?.waitUntil);
   }
 
   // 1. Articles
@@ -124,6 +133,5 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   });
 };
 
-export const meta = originalMeta;
 export default Index;
 

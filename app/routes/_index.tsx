@@ -8,7 +8,12 @@ import type { MetaFunction } from "@remix-run/cloudflare";
 export const meta: MetaFunction = () => {
   return [
     { title: "Samastha Graph" },
-  ];
+    { name: "description", content: "Samastha Graph — Visual Universe of Knowledge featuring videos, podcasts, and articles." },
+    { tagName: "link", rel: "canonical", href: "https://samasthagraph.com" },
+    { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.com" },
+    { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.com/en" },
+    { tagName: "link", rel: "alternate", hreflang: "x-default", href: "https://samasthagraph.com" },
+  ] as any;
 };
 
 import fm from "front-matter";
@@ -22,7 +27,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   const env = (context as any)?.cloudflare?.env || (context as any)?.env || (typeof process !== 'undefined' ? process.env : {});
 
   if (env?.DB) {
-    await syncLatestMediaIfNeeded(env.DB);
+    await syncLatestMediaIfNeeded(env.DB, (context as any)?.waitUntil);
   }
 
   // 1. Articles
@@ -86,7 +91,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
     }
   }
 
-  if (allPrograms.length > 0) {
+  if (!env?.DB && allPrograms.length > 0) {
     try {
       const liveVideos = await fetchLiveYouTubeVideos(allPrograms);
       if (liveVideos.length > 0) {
@@ -142,7 +147,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
     homepageSettings,
     podcastPlatforms
   }, {
-    headers: { "Cache-Control": "public, max-age=0, must-revalidate" }
+    headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" }
   });
 };
 
@@ -191,6 +196,31 @@ export default function Index() {
 
   return (
     <div className="bg-brand-light min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "Samastha Graph",
+              "url": "https://samasthagraph.com",
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": "https://samasthagraph.com/search?q={search_term_string}",
+                "query-input": "required name=search_term_string"
+              }
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Samastha Graph",
+              "url": "https://samasthagraph.com",
+              "logo": "https://samasthagraph.com/Logo.png"
+            }
+          ])
+        }}
+      />
       <section id="home" className="relative hero-pattern text-white py-20 lg:py-32 overflow-hidden">
         <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-brand-olive rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-pulse"></div>
         <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-72 h-72 bg-brand-muted rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>

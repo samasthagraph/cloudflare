@@ -14,7 +14,11 @@ export const meta: MetaFunction = () => {
     { name: "description", content: "Watch insightful videos, lectures, and series on Samastha Graph." },
     { property: "og:title", content: "Videos • Samastha Graph" },
     { property: "og:description", content: "Watch insightful videos, lectures, and series on Samastha Graph." },
-  ];
+    { tagName: "link", rel: "canonical", href: "https://samasthagraph.com/videos" },
+    { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.com/videos" },
+    { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.com/en/videos" },
+    { tagName: "link", rel: "alternate", hreflang: "x-default", href: "https://samasthagraph.com/videos" },
+  ] as any;
 };
 
 const themeMap: Record<string, { title: string; body: string; align: string }> = {
@@ -40,7 +44,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   const env = ctx?.cloudflare?.env || ctx?.env || (typeof process !== 'undefined' ? process.env : {});
 
   if (env?.DB) {
-    await syncLatestMediaIfNeeded(env.DB);
+    await syncLatestMediaIfNeeded(env.DB, ctx?.waitUntil);
   }
 
   const { getDbSetting } = await import("~/utils/db.server");
@@ -86,7 +90,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
 
   programs.sort((a: any, b: any) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime());
 
-  if (programs.length > 0) {
+  if (!env?.DB && programs.length > 0) {
     try {
       const liveVideos = await fetchLiveYouTubeVideos(programs);
       if (liveVideos.length > 0) {
@@ -125,7 +129,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   }
 
   return json({ videos: videosData, programs, programCounts, spotlight }, {
-    headers: { "Cache-Control": "public, max-age=0, must-revalidate" }
+    headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" }
   });
 };
 

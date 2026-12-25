@@ -209,9 +209,13 @@ export default function ArticlePage() {
     "image": [article.coverImage],
     "datePublished": article.publishedAt,
     "dateModified": article.publishedAt,
-    "author": [{
+    "author": authorDetails && !/editorial/i.test(authorDetails.name || "") ? [{
+      "@type": "Person",
+      "name": authorDetails.nameMl || authorDetails.name,
+      ...(authorDetails.id ? { "url": `https://samasthagraph.com/authors/${authorDetails.id}` } : {})
+    }] : [{
       "@type": "Organization",
-      "name": "Samastha Graph",
+      "name": authorDetails?.nameMl || authorDetails?.name || "Samastha Graph",
       "url": "https://samasthagraph.com"
     }],
     "publisher": {
@@ -445,7 +449,7 @@ export default function ArticlePage() {
 
           {/* 6. Main Article Body */}
           <article 
-            className="article-body font-anek-malayalam text-[#1f2937] text-[17px] sm:text-[18px] md:text-[19px] leading-[2.05] sm:leading-[2.15] tracking-normal mt-8 prose prose-lg max-w-none text-left [&_*]:text-left [&_p]:text-left [&_p]:mb-6 [&_p]:text-[#1f2937] [&_p]:leading-[2.05] [&_h1]:text-left [&_h1]:text-gray-900 [&_h2]:text-left [&_h2]:text-gray-900 [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:text-left [&_h3]:text-gray-900 [&_h3]:font-bold [&_h3]:text-xl [&_h3]:sm:text-2xl [&_h3]:mt-8 [&_h3]:mb-3 [&_strong]:text-gray-900 [&_strong]:font-bold [&_a]:text-[#15664a] [&_a]:underline [&_blockquote]:text-left [&_blockquote]:border-l-4 [&_blockquote]:border-[#c22849] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_blockquote]:my-6 [&_ul]:text-left [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-left [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2"
+            className="article-body font-anek-malayalam text-[#1f2937] text-[17px] sm:text-[18px] md:text-[19px] leading-[1.75] tracking-normal mt-8 prose prose-lg max-w-none text-left [&_*]:text-left [&_p]:text-left [&_p]:mb-6 [&_p]:text-[#1f2937] [&_h1]:text-left [&_h1]:text-gray-900 [&_h2]:text-left [&_h2]:text-gray-900 [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:text-left [&_h3]:text-gray-900 [&_h3]:font-bold [&_h3]:text-xl [&_h3]:sm:text-2xl [&_h3]:mt-8 [&_h3]:mb-3 [&_strong]:text-gray-900 [&_strong]:font-bold [&_a]:text-[#15664a] [&_a]:underline [&_blockquote]:text-left [&_blockquote]:border-l-4 [&_blockquote]:border-[#c22849] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_blockquote]:my-6 [&_ul]:text-left [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-left [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2"
             dangerouslySetInnerHTML={{ __html: article.htmlBody }}
           />
 

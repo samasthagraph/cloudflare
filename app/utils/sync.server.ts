@@ -191,12 +191,17 @@ export async function syncLatestMedia(
   return inFlightSync;
 }
 
-export async function syncLatestMediaIfNeeded(db?: D1Database): Promise<void> {
+export async function syncLatestMediaIfNeeded(
+  db?: D1Database,
+  waitUntil?: (promise: Promise<unknown>) => void
+): Promise<void> {
   if (!db) return;
-  try {
-    // Non-blocking auto-sync check
-    await syncLatestMedia(db, { force: false });
-  } catch (err) {
+  const task = syncLatestMedia(db, { force: false }).catch((err) => {
     console.warn("Background sync warning (non-fatal):", err);
+  });
+  if (typeof waitUntil === "function") {
+    waitUntil(task);
+    return;
   }
+  await task;
 }

@@ -56,10 +56,57 @@ import {
   Subscript as SubscriptIcon, Highlighter, Eraser, Baseline, ChevronDown
 } from 'lucide-react';
 
+const LINE_HEIGHT_PRESETS = [
+  { label: '1.5 — Compact', value: '1.5' },
+  { label: '1.75 — Default', value: '1.75' },
+  { label: '2.0 — Relaxed', value: '2.0' },
+  { label: '2.25 — Spacious', value: '2.25' },
+];
+
+const LineHeightExtension = Extension.create({
+  name: 'lineHeight',
+  addGlobalAttributes() {
+    return [
+      {
+        types: ['paragraph', 'heading', 'blockquote', 'listItem'],
+        attributes: {
+          lineHeight: {
+            default: null,
+            parseHTML: (element: HTMLElement) => element.style.lineHeight || null,
+            renderHTML: (attributes: Record<string, any>) => {
+              if (!attributes.lineHeight) return {};
+              return { style: `line-height: ${attributes.lineHeight}` };
+            },
+          },
+        },
+      },
+    ];
+  },
+  addCommands() {
+    return {
+      setLineHeight:
+        (lineHeight: string) =>
+        ({ commands }: any) => {
+          return ['paragraph', 'heading', 'blockquote', 'listItem'].every((type) =>
+            commands.updateAttributes(type, { lineHeight })
+          );
+        },
+      unsetLineHeight:
+        () =>
+        ({ commands }: any) => {
+          return ['paragraph', 'heading', 'blockquote', 'listItem'].every((type) =>
+            commands.resetAttributes(type, 'lineHeight')
+          );
+        },
+    } as any;
+  },
+});
+
 const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val: string) => void }) => {
   const [showMore, setShowMore] = useState(false);
   const [showFontSize, setShowFontSize] = useState(false);
   const [showFontFamily, setShowFontFamily] = useState(false);
+  const [showLineHeight, setShowLineHeight] = useState(false);
   
   const colorInputRef = useRef<HTMLInputElement>(null);
 
@@ -76,6 +123,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
       TextStyle,
       FontFamily,
       FontSize,
+      LineHeightExtension,
       Color,
       Highlight.configure({ multicolor: true }),
       Image,
@@ -114,6 +162,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
   const closeDropdowns = () => {
     setShowFontSize(false);
     setShowFontFamily(false);
+    setShowLineHeight(false);
     setShowMore(false);
   };
 
@@ -200,6 +249,18 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
             <ChevronDown size={14} className="opacity-70" />
           </button>
 
+          {/* Line Height Trigger */}
+          <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => { closeDropdowns(); setShowLineHeight(!showLineHeight); }}
+            className={`text-xs px-2 py-1.5 rounded border flex-shrink-0 flex items-center gap-1 transition-colors ${showLineHeight ? 'bg-[#F7F5F0] border-[#2D5A46] text-[#2D5A46]' : 'border-[#E4E4E7] bg-white text-[#52525B] hover:bg-[#F7F5F0] hover:text-[#2D5A46]'}`}
+            title="Line Height"
+          >
+            <span className="font-medium whitespace-nowrap">Line Height</span>
+            <ChevronDown size={14} className="opacity-70" />
+          </button>
+
           {divider}
 
           <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={addImage} className={btnClass(false)} title="Insert Image URL"><ImageIcon size={18} /></button>
@@ -222,8 +283,32 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
         {/* --- POPOVER LAYER (Rendered outside the overflow-x-auto container to prevent clipping) --- */}
 
         {/* Global Click-Outside Overlay */}
-        {(showFontSize || showFontFamily || showMore) && (
+        {(showFontSize || showFontFamily || showLineHeight || showMore) && (
           <div className="fixed inset-0 z-20" onClick={closeDropdowns}></div>
+        )}
+
+        {/* Line Height Popover */}
+        {showLineHeight && (
+          <div className="absolute left-2 md:left-[62%] top-full mt-2 bg-[#FFFFFF] border border-[#E4E4E7] shadow-lg rounded-md w-48 z-30 py-1">
+            {LINE_HEIGHT_PRESETS.map((preset) => (
+              <button
+                key={preset.value}
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  if (preset.value === '1.75') {
+                    (editor.chain().focus() as any).unsetLineHeight().run();
+                  } else {
+                    (editor.chain().focus() as any).setLineHeight(preset.value).run();
+                  }
+                  setShowLineHeight(false);
+                }}
+                className="w-full text-left px-3 py-1.5 text-sm hover:bg-[#F7F5F0] text-[#52525B] hover:text-[#2D5A46] transition-colors flex items-center justify-between"
+              >
+                <span>{preset.label}</span>
+              </button>
+            ))}
+          </div>
         )}
 
         {/* Font Family Popover */}
@@ -314,9 +399,12 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
       </div>
 
       <style dangerouslySetInnerHTML={{__html: `
-        /* Hide scrollbar for toolbar */
+        {/* Hide scrollbar for toolbar */}
         .hide-scrollbar::-webkit-scrollbar {
           display: none;
+        }
+        .tiptap {
+          line-height: 1.75;
         }
         
         /* Table overrides for mobile responsiveness */

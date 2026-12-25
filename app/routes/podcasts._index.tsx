@@ -8,7 +8,11 @@ export const meta: MetaFunction = () => {
     { name: "description", content: "Listen to inspiring podcasts, talks, and discussions on Samastha Graph." },
     { property: "og:title", content: "Podcasts • Samastha Graph" },
     { property: "og:description", content: "Listen to inspiring podcasts, talks, and discussions on Samastha Graph." },
-  ];
+    { tagName: "link", rel: "canonical", href: "https://samasthagraph.com/podcasts" },
+    { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.com/podcasts" },
+    { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.com/en/podcasts" },
+    { tagName: "link", rel: "alternate", hreflang: "x-default", href: "https://samasthagraph.com/podcasts" },
+  ] as any;
 };
 import {
   Play, Pause, Clock, Search, Headphones,
@@ -48,7 +52,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   const env = ctx?.cloudflare?.env || ctx?.env || (typeof process !== 'undefined' ? process.env : {});
 
   if (env?.DB) {
-    await syncLatestMediaIfNeeded(env.DB);
+    await syncLatestMediaIfNeeded(env.DB, ctx?.waitUntil);
   }
   
   const [dbPodcasts, dbShowsSetting] = await Promise.all([
@@ -60,7 +64,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   const shows: PodcastShow[] = getPodcastShows(showsSource);
 
   let liveEpisodes: PodcastEpisode[] = [];
-  if (shows && shows.length > 0) {
+  if (!env?.DB && shows && shows.length > 0) {
     try {
       liveEpisodes = await fetchLiveSpotifyPodcasts(shows);
     } catch (e) {
@@ -92,7 +96,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   podcastsData.sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime());
 
   return json({ podcasts: podcastsData, shows }, {
-    headers: { "Cache-Control": "public, max-age=0, must-revalidate" }
+    headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" }
   });
 };
 

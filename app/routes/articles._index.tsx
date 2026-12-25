@@ -12,7 +12,11 @@ export const meta: MetaFunction = () => {
     { name: "description", content: "Read scholarly articles, essays, research papers, and analyses on Samastha Graph." },
     { property: "og:title", content: "Articles • Samastha Graph" },
     { property: "og:description", content: "Read scholarly articles, essays, research papers, and analyses on Samastha Graph." },
-  ];
+    { tagName: "link", rel: "canonical", href: "https://samasthagraph.com/articles" },
+    { tagName: "link", rel: "alternate", hreflang: "ml", href: "https://samasthagraph.com/articles" },
+    { tagName: "link", rel: "alternate", hreflang: "en", href: "https://samasthagraph.com/en/articles" },
+    { tagName: "link", rel: "alternate", hreflang: "x-default", href: "https://samasthagraph.com/articles" },
+  ] as any;
 };
 
 export const loader = async ({ context }: LoaderFunctionArgs) => {

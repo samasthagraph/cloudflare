@@ -5,6 +5,7 @@ import { getSessionStorage } from "../sessions.server";
 export const meta: MetaFunction = () => {
   return [
     { title: "Admin Login • Samastha Graph" },
+    { name: "robots", content: "noindex, nofollow" },
   ];
 };
 
