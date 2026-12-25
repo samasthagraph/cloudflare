@@ -1777,17 +1777,17 @@ ${item.body}`;
   return (
     <div className="min-h-screen bg-[#F8F9FA] font-inter flex flex-col md:flex-row">
       {/* Dark Wine/Burgundy Sidebar */}
-      <aside className="hidden md:flex w-64 bg-[#2A0B16] text-white flex-col flex-shrink-0 min-h-screen border-r border-[#3E1122] shadow-xl z-20">
+      <aside className="hidden md:flex w-64 bg-[#15664a] text-white flex-col flex-shrink-0 min-h-screen border-r border-[#1d7a59] shadow-xl z-20">
         {/* Brand Header */}
-        <div className="px-5 py-6 border-b border-[#3E1122]/70 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#E5A93C] text-[#2A0B16] font-extrabold flex items-center justify-center text-lg shadow-md">
+        <div className="px-5 py-6 border-b border-[#1d7a59]/70 flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-[#c8a136] text-[#15664a] font-extrabold flex items-center justify-center text-lg shadow-md">
             S
           </div>
           <div>
             <h1 className="text-base font-bold tracking-tight text-white leading-tight font-heading">
               Samastha CMS
             </h1>
-            <p className="text-[10px] tracking-widest uppercase font-semibold text-[#E5A93C]/80 mt-0.5">
+            <p className="text-[10px] tracking-widest uppercase font-semibold text-[#c8a136]/80 mt-0.5">
               ADMINISTRATOR
             </p>
           </div>
@@ -1804,225 +1804,225 @@ ${item.body}`;
                 onClick={() => setView("overview")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "overview"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <LayoutDashboard size={17} className={view === "overview" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <LayoutDashboard size={17} className={view === "overview" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Dashboard</span>
                 </div>
-                {view === "overview" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "overview" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => { setView("articles"); setPage(1); setSearchQuery(""); }}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view.includes("article") || view.includes("Article")
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <FileText size={17} className={view.includes("article") ? "text-[#E5A93C]" : "opacity-80"} />
+                  <FileText size={17} className={view.includes("article") ? "text-[#c8a136]" : "opacity-80"} />
                   <span>News &amp; Updates</span>
                 </div>
-                {(view.includes("article") || view.includes("Article")) && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {(view.includes("article") || view.includes("Article")) && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => { setView("videos"); setPage(1); setSearchQuery(""); }}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view.includes("video") || view.includes("Video") || view.includes("program") || view.includes("Program")
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Video size={17} className={view.includes("video") || view.includes("program") ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Video size={17} className={view.includes("video") || view.includes("program") ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Videos &amp; Series</span>
                 </div>
-                {(view.includes("video") || view.includes("program")) && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {(view.includes("video") || view.includes("program")) && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => { setView("podcasts"); setPage(1); setSearchQuery(""); }}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view.includes("podcast") || view.includes("Podcast")
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Mic size={17} className={view.includes("podcast") ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Mic size={17} className={view.includes("podcast") ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Audio Podcasts</span>
                 </div>
-                {view.includes("podcast") && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view.includes("podcast") && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => { setView("settings-podcast-shows"); setPage(1); setSearchQuery(""); }}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "settings-podcast-shows"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Radio size={17} className={view === "settings-podcast-shows" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Radio size={17} className={view === "settings-podcast-shows" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Podcast Shows &amp; RSS</span>
                 </div>
-                {view === "settings-podcast-shows" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "settings-podcast-shows" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => { setView("authors"); setPage(1); setSearchQuery(""); }}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "authors"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Users size={17} className={view === "authors" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Users size={17} className={view === "authors" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Authors &amp; Scholars</span>
                 </div>
-                {view === "authors" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "authors" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("spotlight")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "spotlight"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Sparkles size={17} className={view === "spotlight" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Sparkles size={17} className={view === "spotlight" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Hero &amp; Spotlight</span>
                 </div>
-                {view === "spotlight" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "spotlight" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("header")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "header"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <PanelTop size={17} className={view === "header" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <PanelTop size={17} className={view === "header" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Header</span>
                 </div>
-                {view === "header" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "header" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("footer")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "footer"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <PanelBottom size={17} className={view === "footer" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <PanelBottom size={17} className={view === "footer" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Footer</span>
                 </div>
-                {view === "footer" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "footer" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("settings-about")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "settings-about"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Info size={17} className={view === "settings-about" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Info size={17} className={view === "settings-about" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>About Settings</span>
                 </div>
-                {view === "settings-about" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "settings-about" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("settings-contact")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "settings-contact"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <PhoneCall size={17} className={view === "settings-contact" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <PhoneCall size={17} className={view === "settings-contact" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Contact Settings</span>
                 </div>
-                {view === "settings-contact" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "settings-contact" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("homepage")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "homepage"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Layout size={17} className={view === "homepage" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Layout size={17} className={view === "homepage" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Homepage Settings</span>
                 </div>
-                {view === "homepage" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "homepage" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("settings-social-platforms")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "settings-social-platforms"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Share2 size={17} className={view === "settings-social-platforms" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Share2 size={17} className={view === "settings-social-platforms" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Social Platforms</span>
                 </div>
-                {view === "settings-social-platforms" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "settings-social-platforms" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("settings-podcast-platforms")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "settings-podcast-platforms"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Headphones size={17} className={view === "settings-podcast-platforms" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <Headphones size={17} className={view === "settings-podcast-platforms" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Podcast Platforms</span>
                 </div>
-                {view === "settings-podcast-platforms" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "settings-podcast-platforms" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <button
                 onClick={() => setView("profile")}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center justify-between ${
                   view === "profile"
-                    ? "bg-[#541527] text-white font-semibold shadow-inner"
+                    ? "bg-[#0f4c36] text-white font-semibold shadow-inner"
                     : "text-rose-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <UserCircle size={17} className={view === "profile" ? "text-[#E5A93C]" : "opacity-80"} />
+                  <UserCircle size={17} className={view === "profile" ? "text-[#c8a136]" : "opacity-80"} />
                   <span>Profile Link Hub</span>
                 </div>
-                {view === "profile" && <div className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse"></div>}
+                {view === "profile" && <div className="w-2 h-2 rounded-full bg-[#c8a136] animate-pulse"></div>}
               </button>
 
               <a
@@ -2042,7 +2042,7 @@ ${item.body}`;
         </div>
 
         {/* User Footer in Sidebar */}
-        <div className="p-4 border-t border-[#3E1122] flex items-center justify-between text-xs text-rose-200/60">
+        <div className="p-4 border-t border-[#1d7a59] flex items-center justify-between text-xs text-rose-200/60">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
             <span>Admin Active</span>
@@ -2089,7 +2089,7 @@ ${item.body}`;
               type="button"
               onClick={handleSyncMedia}
               disabled={isSyncing || isDeploying || isSubmitting}
-              className="flex items-center gap-1.5 bg-[#2D5A46] hover:bg-[#234737] text-white px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors disabled:opacity-50 shadow-sm"
+              className="flex items-center gap-1.5 bg-[#15664a] hover:bg-[#234737] text-white px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors disabled:opacity-50 shadow-sm"
               title="Auto-fetch and sync all latest YouTube videos and Anchor podcasts to the database"
             >
               <RefreshCw size={13} className={isSyncing ? "animate-spin" : ""} />
@@ -2116,7 +2116,7 @@ ${item.body}`;
 
         {/* Mobile Slide-Down Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-[#2A0B16] text-white p-4 border-b border-[#3E1122] shadow-xl space-y-2 z-40">
+          <div className="md:hidden bg-[#15664a] text-white p-4 border-b border-[#1d7a59] shadow-xl space-y-2 z-40">
             <button onClick={() => { setView("overview"); setIsMobileMenuOpen(false); }} className="w-full text-left py-2 px-3 rounded hover:bg-white/10 text-sm flex items-center gap-2">
               <LayoutDashboard size={16} /> Dashboard
             </button>
@@ -2367,13 +2367,13 @@ ${item.body}`;
                 {/* Preview */}
                 <div className="mb-6 p-4 border border-gray-200 rounded-sm bg-gray-50 flex flex-col gap-2">
                    <p className="text-sm font-semibold text-gray-700">Preview</p>
-                   <div className="aspect-video w-48 bg-[#2D5A46]/10 relative overflow-hidden rounded-sm flex items-center justify-center">
+                   <div className="aspect-video w-48 bg-[#15664a]/10 relative overflow-hidden rounded-sm flex items-center justify-center">
                      {editingProgram?.coverImage ? (
                         <img src={editingProgram.coverImage} className="w-full h-full object-cover" alt="Custom Cover" />
                      ) : programThumbnailPreview ? (
                         <img src={programThumbnailPreview} className="w-full h-full object-cover" alt="YouTube Thumbnail" />
                      ) : (
-                        <span className="text-[#2D5A46]/40 text-xl font-bold">▶</span>
+                        <span className="text-[#15664a]/40 text-xl font-bold">▶</span>
                      )}
                    </div>
                    <input type="hidden" name="youtubeThumbnail" value={programThumbnailPreview} />
@@ -2736,16 +2736,16 @@ ${item.body}`;
                   {/* 1. Header Settings */}
                   <button
                     onClick={() => setView("header")}
-                    className="group bg-white p-5 rounded-xl border border-gray-200/80 shadow-2xs hover:shadow-md hover:border-[#2A0B16]/30 transition-all text-left flex flex-col justify-between"
+                    className="group bg-white p-5 rounded-xl border border-gray-200/80 shadow-2xs hover:shadow-md hover:border-[#15664a]/30 transition-all text-left flex flex-col justify-between"
                   >
                     <div className="flex items-start justify-between">
-                      <div className="w-10 h-10 rounded-lg bg-rose-50 text-[#2A0B16] flex items-center justify-center group-hover:bg-[#2A0B16] group-hover:text-white transition-colors">
+                      <div className="w-10 h-10 rounded-lg bg-rose-50 text-[#15664a] flex items-center justify-center group-hover:bg-[#15664a] group-hover:text-white transition-colors">
                         <PanelTop size={20} />
                       </div>
-                      <span className="text-xs font-bold text-gray-400 group-hover:text-[#2A0B16] group-hover:translate-x-0.5 transition-all">→</span>
+                      <span className="text-xs font-bold text-gray-400 group-hover:text-[#15664a] group-hover:translate-x-0.5 transition-all">→</span>
                     </div>
                     <div className="mt-4">
-                      <h3 className="text-base font-bold text-gray-900 group-hover:text-[#2A0B16] transition-colors">Header Navigation</h3>
+                      <h3 className="text-base font-bold text-gray-900 group-hover:text-[#15664a] transition-colors">Header Navigation</h3>
                       <p className="text-xs text-gray-500 mt-1 line-clamp-2">Logo, brand text, multilingual menu items, search &amp; language switcher toggles.</p>
                     </div>
                     <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-400">
@@ -2757,7 +2757,7 @@ ${item.body}`;
                   {/* 2. Footer Settings */}
                   <button
                     onClick={() => setView("footer")}
-                    className="group bg-white p-5 rounded-xl border border-gray-200/80 shadow-2xs hover:shadow-md hover:border-[#2A0B16]/30 transition-all text-left flex flex-col justify-between"
+                    className="group bg-white p-5 rounded-xl border border-gray-200/80 shadow-2xs hover:shadow-md hover:border-[#15664a]/30 transition-all text-left flex flex-col justify-between"
                   >
                     <div className="flex items-start justify-between">
                       <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-colors">

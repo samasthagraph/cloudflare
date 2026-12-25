@@ -80,9 +80,9 @@ div[role="dialog"] .ks-mobile-close {
 /* Shared article & CMS editor highlight styling */
 .article-body mark,
 .tiptap mark {
-  background-color: #fef08a;
+  background: linear-gradient(to bottom, transparent 8%, #fef08a 8%, #fef08a 86%, transparent 86%);
   color: #111827;
-  padding: 0.05em 0.2em;
+  padding: 0 0.2em;
   border-radius: 0.15em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
