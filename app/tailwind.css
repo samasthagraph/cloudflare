@@ -76,3 +76,14 @@
 div[role="dialog"] .ks-mobile-close {
   display: block;
 }
+
+/* Shared article & CMS editor highlight styling */
+.article-body mark,
+.tiptap mark {
+  background-color: #fef08a;
+  color: #111827;
+  padding: 0.05em 0.2em;
+  border-radius: 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

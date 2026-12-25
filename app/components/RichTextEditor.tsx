@@ -168,9 +168,9 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
 
   const btnClass = (isActive: boolean) =>
     `p-1.5 rounded flex-shrink-0 flex items-center justify-center transition-colors ` +
-    (isActive ? 'bg-[#2D5A46] text-white' : 'text-[#52525B] hover:bg-[#F7F5F0] hover:text-[#2D5A46]');
+    (isActive ? 'bg-[#15664a] text-white' : 'text-[#52525B] hover:bg-[#eef3f1] hover:text-[#15664a]');
     
-  const divider = <div className="w-px h-6 bg-[#E4E4E7] mx-1 flex-shrink-0 my-auto" />;
+  const divider = <div className="w-px h-6 bg-[#c1d5cd] mx-1 flex-shrink-0 my-auto" />;
 
   const fontSizes = ['12px', '14px', '16px', '18px', '20px', '24px', '28px', '32px'];
   const fontFamilies = [
@@ -185,10 +185,10 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
   ];
 
   return (
-    <div className="border border-[#E4E4E7] rounded-md bg-[#FFFFFF] shadow-sm flex flex-col relative z-0">
+    <div className="border border-[#c1d5cd] rounded-md bg-[#FFFFFF] shadow-sm flex flex-col relative z-0">
       
       {/* Sticky Toolbar Container (positioned ancestor for dropdowns) */}
-      <div className="sticky top-16 z-10 bg-[#FFFFFF] border-b border-[#E4E4E7] shadow-sm rounded-t-md relative">
+      <div className="sticky top-16 z-10 bg-[#FFFFFF] border-b border-[#c1d5cd] shadow-sm rounded-t-md relative">
         
         {/* Main Swipeable Toolbar */}
         <div className="flex flex-nowrap items-center gap-1 p-2 overflow-x-auto hide-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
@@ -230,7 +230,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
             type="button" 
             onMouseDown={(e) => e.preventDefault()} 
             onClick={() => { closeDropdowns(); setShowFontFamily(!showFontFamily); }} 
-            className={`text-xs px-2 py-1.5 rounded border flex-shrink-0 flex items-center gap-1 transition-colors ${showFontFamily ? 'bg-[#F7F5F0] border-[#2D5A46] text-[#2D5A46]' : 'border-[#E4E4E7] bg-white text-[#52525B] hover:bg-[#F7F5F0] hover:text-[#2D5A46]'}`}
+            className={`text-xs px-2 py-1.5 rounded border flex-shrink-0 flex items-center gap-1 transition-colors ${showFontFamily ? 'bg-[#eef3f1] border-[#15664a] text-[#15664a]' : 'border-[#c1d5cd] bg-white text-[#52525B] hover:bg-[#eef3f1] hover:text-[#15664a]'}`}
             title="Font Family"
           >
             <span className="font-medium whitespace-nowrap">Font Family</span>
@@ -242,7 +242,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
             type="button" 
             onMouseDown={(e) => e.preventDefault()} 
             onClick={() => { closeDropdowns(); setShowFontSize(!showFontSize); }} 
-            className={`text-xs px-2 py-1.5 rounded border flex-shrink-0 flex items-center gap-1 transition-colors ${showFontSize ? 'bg-[#F7F5F0] border-[#2D5A46] text-[#2D5A46]' : 'border-[#E4E4E7] bg-white text-[#52525B] hover:bg-[#F7F5F0] hover:text-[#2D5A46]'}`}
+            className={`text-xs px-2 py-1.5 rounded border flex-shrink-0 flex items-center gap-1 transition-colors ${showFontSize ? 'bg-[#eef3f1] border-[#15664a] text-[#15664a]' : 'border-[#c1d5cd] bg-white text-[#52525B] hover:bg-[#eef3f1] hover:text-[#15664a]'}`}
             title="Font Size"
           >
             <span className="font-medium whitespace-nowrap">Font Size</span>
@@ -254,7 +254,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => { closeDropdowns(); setShowLineHeight(!showLineHeight); }}
-            className={`text-xs px-2 py-1.5 rounded border flex-shrink-0 flex items-center gap-1 transition-colors ${showLineHeight ? 'bg-[#F7F5F0] border-[#2D5A46] text-[#2D5A46]' : 'border-[#E4E4E7] bg-white text-[#52525B] hover:bg-[#F7F5F0] hover:text-[#2D5A46]'}`}
+            className={`text-xs px-2 py-1.5 rounded border flex-shrink-0 flex items-center gap-1 transition-colors ${showLineHeight ? 'bg-[#eef3f1] border-[#15664a] text-[#15664a]' : 'border-[#c1d5cd] bg-white text-[#52525B] hover:bg-[#eef3f1] hover:text-[#15664a]'}`}
             title="Line Height"
           >
             <span className="font-medium whitespace-nowrap">Line Height</span>
@@ -273,7 +273,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
             type="button" 
             onMouseDown={(e) => e.preventDefault()} 
             onClick={() => { closeDropdowns(); setShowMore(!showMore); }} 
-            className={`p-1.5 rounded flex-shrink-0 flex items-center justify-center transition-colors ${showMore ? 'bg-[#F7F5F0] text-[#2D5A46]' : 'text-[#52525B] hover:bg-[#F7F5F0] hover:text-[#2D5A46]'}`} 
+            className={`p-1.5 rounded flex-shrink-0 flex items-center justify-center transition-colors ${showMore ? 'bg-[#eef3f1] text-[#15664a]' : 'text-[#52525B] hover:bg-[#eef3f1] hover:text-[#15664a]'}`} 
             title="More Options"
           >
             <MoreHorizontal size={18} />
@@ -289,7 +289,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
 
         {/* Line Height Popover */}
         {showLineHeight && (
-          <div className="absolute left-2 md:left-[62%] top-full mt-2 bg-[#FFFFFF] border border-[#E4E4E7] shadow-lg rounded-md w-48 z-30 py-1">
+          <div className="absolute left-2 md:left-[62%] top-full mt-2 bg-[#FFFFFF] border border-[#c1d5cd] shadow-lg rounded-md w-48 z-30 py-1">
             {LINE_HEIGHT_PRESETS.map((preset) => (
               <button
                 key={preset.value}
@@ -303,7 +303,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
                   }
                   setShowLineHeight(false);
                 }}
-                className="w-full text-left px-3 py-1.5 text-sm hover:bg-[#F7F5F0] text-[#52525B] hover:text-[#2D5A46] transition-colors flex items-center justify-between"
+                className="w-full text-left px-3 py-1.5 text-sm hover:bg-[#eef3f1] text-[#52525B] hover:text-[#15664a] transition-colors flex items-center justify-between"
               >
                 <span>{preset.label}</span>
               </button>
@@ -313,7 +313,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
 
         {/* Font Family Popover */}
         {showFontFamily && (
-          <div className="absolute left-2 md:left-[50%] top-full mt-2 bg-[#FFFFFF] border border-[#E4E4E7] shadow-lg rounded-md w-48 z-30 py-1 max-h-64 overflow-y-auto">
+          <div className="absolute left-2 md:left-[50%] top-full mt-2 bg-[#FFFFFF] border border-[#c1d5cd] shadow-lg rounded-md w-48 z-30 py-1 max-h-64 overflow-y-auto">
             {fontFamilies.map(font => (
               <button 
                 key={font.name} 
@@ -324,7 +324,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
                   else { editor.chain().focus().unsetFontFamily().run(); }
                   setShowFontFamily(false); 
                 }} 
-                className={`w-full text-left px-3 py-2 text-sm hover:bg-[#F7F5F0] hover:text-[#2D5A46] ${editor.isActive('textStyle', { fontFamily: font.value }) ? 'bg-[#F7F5F0] text-[#2D5A46] font-bold' : 'text-[#52525B]'}`}
+                className={`w-full text-left px-3 py-2 text-sm hover:bg-[#eef3f1] hover:text-[#15664a] ${editor.isActive('textStyle', { fontFamily: font.value }) ? 'bg-[#eef3f1] text-[#15664a] font-bold' : 'text-[#52525B]'}`}
               >
                 <span style={{ fontFamily: font.value || 'inherit' }}>{font.name}</span>
               </button>
@@ -334,12 +334,12 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
 
         {/* Font Size Popover */}
         {showFontSize && (
-          <div className="absolute left-2 md:left-[60%] top-full mt-2 bg-[#FFFFFF] border border-[#E4E4E7] shadow-lg rounded-md w-32 z-30 py-1 max-h-64 overflow-y-auto">
+          <div className="absolute left-2 md:left-[60%] top-full mt-2 bg-[#FFFFFF] border border-[#c1d5cd] shadow-lg rounded-md w-32 z-30 py-1 max-h-64 overflow-y-auto">
             <button 
               type="button" 
               onMouseDown={(e) => e.preventDefault()} 
               onClick={() => { editor.chain().focus().unsetFontSize().run(); setShowFontSize(false); }} 
-              className="w-full text-left px-4 py-2 text-sm text-[#52525B] hover:bg-[#F7F5F0] hover:text-[#2D5A46]"
+              className="w-full text-left px-4 py-2 text-sm text-[#52525B] hover:bg-[#eef3f1] hover:text-[#15664a]"
             >
               Default
             </button>
@@ -349,7 +349,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
                 type="button" 
                 onMouseDown={(e) => e.preventDefault()} 
                 onClick={() => { editor.chain().focus().setFontSize(size).run(); setShowFontSize(false); }} 
-                className={`w-full text-left px-4 py-2 text-sm hover:bg-[#F7F5F0] hover:text-[#2D5A46] ${editor.isActive('textStyle', { fontSize: size }) ? 'bg-[#F7F5F0] text-[#2D5A46] font-bold' : 'text-[#52525B]'}`}
+                className={`w-full text-left px-4 py-2 text-sm hover:bg-[#eef3f1] hover:text-[#15664a] ${editor.isActive('textStyle', { fontSize: size }) ? 'bg-[#eef3f1] text-[#15664a] font-bold' : 'text-[#52525B]'}`}
               >
                 {size}
               </button>
@@ -359,7 +359,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
 
         {/* More Options Popover */}
         {showMore && (
-          <div className="absolute right-2 top-full mt-2 bg-[#FFFFFF] border border-[#E4E4E7] shadow-lg rounded-md w-64 z-30 p-3 grid grid-cols-4 gap-2">
+          <div className="absolute right-2 top-full mt-2 bg-[#FFFFFF] border border-[#c1d5cd] shadow-lg rounded-md w-64 z-30 p-3 grid grid-cols-4 gap-2">
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { editor.chain().focus().toggleHeading({ level: 4 }).run(); setShowMore(false); }} className={btnClass(editor.isActive('heading', { level: 4 }))} title="Heading 4"><Heading4 size={18} /></button>
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { editor.chain().focus().toggleHeading({ level: 5 }).run(); setShowMore(false); }} className={btnClass(editor.isActive('heading', { level: 5 }))} title="Heading 5"><Heading5 size={18} /></button>
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { editor.chain().focus().toggleHeading({ level: 6 }).run(); setShowMore(false); }} className={btnClass(editor.isActive('heading', { level: 6 }))} title="Heading 6"><Heading6 size={18} /></button>
@@ -370,7 +370,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { editor.chain().focus().toggleSubscript().run(); setShowMore(false); }} className={btnClass(editor.isActive('subscript'))} title="Subscript"><SubscriptIcon size={18} /></button>
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { editor.chain().focus().toggleHighlight().run(); setShowMore(false); }} className={btnClass(editor.isActive('highlight'))} title="Highlight"><Highlighter size={18} /></button>
             
-            <div className="col-span-4 border-t border-[#E4E4E7] my-2"></div>
+            <div className="col-span-4 border-t border-[#c1d5cd] my-2"></div>
             
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { colorInputRef.current?.click(); }} className={btnClass(false) + " col-span-2 text-xs font-medium flex items-center justify-center gap-1"} title="Text Color"><Baseline size={16} /> Color</button>
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { editor.chain().focus().unsetAllMarks().run(); setShowMore(false); }} className={btnClass(false) + " col-span-2 text-xs font-medium flex items-center justify-center gap-1"} title="Clear Formatting"><Eraser size={16} /> Clear</button>
@@ -382,17 +382,17 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
 
         {/* Table secondary toolbar (shows only if a table is active) */}
         {editor.isActive('table') && (
-          <div className="flex flex-nowrap items-center gap-1 p-2 bg-[#F7F5F0] border-t border-[#E4E4E7] overflow-x-auto text-xs hide-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-            <span className="font-semibold text-[#2D5A46] mr-2 flex-shrink-0">Table Tools</span>
-            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().addColumnBefore().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#E4E4E7] hover:bg-gray-50 flex-shrink-0">Add Col Before</button>
-            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().addColumnAfter().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#E4E4E7] hover:bg-gray-50 flex-shrink-0">Add Col After</button>
-            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().deleteColumn().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#E4E4E7] hover:bg-red-50 text-red-600 flex-shrink-0">Del Col</button>
+          <div className="flex flex-nowrap items-center gap-1 p-2 bg-[#eef3f1] border-t border-[#c1d5cd] overflow-x-auto text-xs hide-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+            <span className="font-semibold text-[#15664a] mr-2 flex-shrink-0">Table Tools</span>
+            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().addColumnBefore().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#c1d5cd] hover:bg-gray-50 flex-shrink-0">Add Col Before</button>
+            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().addColumnAfter().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#c1d5cd] hover:bg-gray-50 flex-shrink-0">Add Col After</button>
+            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().deleteColumn().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#c1d5cd] hover:bg-red-50 text-red-600 flex-shrink-0">Del Col</button>
             {divider}
-            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().addRowBefore().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#E4E4E7] hover:bg-gray-50 flex-shrink-0">Add Row Before</button>
-            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().addRowAfter().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#E4E4E7] hover:bg-gray-50 flex-shrink-0">Add Row After</button>
-            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().deleteRow().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#E4E4E7] hover:bg-red-50 text-red-600 flex-shrink-0">Del Row</button>
+            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().addRowBefore().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#c1d5cd] hover:bg-gray-50 flex-shrink-0">Add Row Before</button>
+            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().addRowAfter().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#c1d5cd] hover:bg-gray-50 flex-shrink-0">Add Row After</button>
+            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().deleteRow().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#c1d5cd] hover:bg-red-50 text-red-600 flex-shrink-0">Del Row</button>
             {divider}
-            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().toggleHeaderRow().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#E4E4E7] hover:bg-gray-50 flex-shrink-0">Toggle Header</button>
+            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().toggleHeaderRow().run()} className="px-2 py-1 rounded bg-[#FFFFFF] border border-[#c1d5cd] hover:bg-gray-50 flex-shrink-0">Toggle Header</button>
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().deleteTable().run()} className="px-2 py-1 rounded bg-red-100 border border-red-200 hover:bg-red-200 text-red-700 flex-shrink-0 ml-auto font-medium">Delete Table</button>
           </div>
         )}
@@ -426,7 +426,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
         }
         .tiptap td, .tiptap th {
           min-width: 1em;
-          border: 1px solid #E4E4E7;
+          border: 1px solid #c1d5cd;
           padding: 6px 12px;
           vertical-align: top;
           box-sizing: border-box;
@@ -435,7 +435,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
         .tiptap th {
           font-weight: bold;
           text-align: left;
-          background-color: #F7F5F0;
+          background-color: #eef3f1;
         }
         .tiptap .selectedCell:after {
           z-index: 2;
@@ -451,7 +451,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
           top: 0;
           bottom: -2px;
           width: 4px;
-          background-color: #2D5A46;
+          background-color: #15664a;
           pointer-events: none;
         }
         
@@ -480,7 +480,7 @@ const RichTextEditor = ({ content, onChange }: { content: string, onChange: (val
           flex: 1;
         }
         .tiptap ul[data-type="taskList"] input[type="checkbox"] {
-          accent-color: #2D5A46;
+          accent-color: #15664a;
           width: 16px;
           height: 16px;
           margin-top: 4px;
